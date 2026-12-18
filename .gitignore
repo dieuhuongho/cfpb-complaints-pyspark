@@ -1,0 +1,20 @@
+# Raw and generated data (too large for GitHub)
+du_lieu_goc/
+ket_qua_job/
+ket_qua/*.parquet/
+*.parquet
+*.zip
+*.csv.gz
+
+# Keep the small sample
+!du_lieu/mau_1000_dong.csv
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+spark-warehouse/
+metastore_db/
+derby.log

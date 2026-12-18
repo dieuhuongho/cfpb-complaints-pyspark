@@ -1,0 +1,129 @@
+26/11/28 14:11:04 INFO SparkContext: Running Spark version 3.5.9
+26/11/28 14:11:04 INFO SparkContext: OS info Linux, 7.0.0-31-generic, amd64
+26/11/28 14:11:04 INFO SparkContext: Java version 11.0.33
+26/11/28 14:11:04 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/28 14:11:04 INFO ResourceUtils: ==============================================================
+26/11/28 14:11:04 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/28 14:11:04 INFO ResourceUtils: ==============================================================
+26/11/28 14:11:04 INFO SparkContext: Submitted application: project_bigdata
+26/11/28 14:11:04 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/28 14:11:04 INFO ResourceProfile: Limiting resource is cpu
+26/11/28 14:11:04 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/28 14:11:04 INFO SecurityManager: Changing view acls to: user
+26/11/28 14:11:04 INFO SecurityManager: Changing modify acls to: user
+26/11/28 14:11:04 INFO SecurityManager: Changing view acls groups to: 
+26/11/28 14:11:04 INFO SecurityManager: Changing modify acls groups to: 
+26/11/28 14:11:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: user; groups with view permissions: EMPTY; users with modify permissions: user; groups with modify permissions: EMPTY
+26/11/28 14:11:05 INFO Utils: Successfully started service 'sparkDriver' on port 44721.
+26/11/28 14:11:05 INFO SparkEnv: Registering MapOutputTracker
+26/11/28 14:11:05 INFO SparkEnv: Registering BlockManagerMaster
+26/11/28 14:11:05 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/28 14:11:05 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/28 14:11:05 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/28 14:11:05 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-a94c71f7-e606-4f2c-ab04-f91a34c2b55b
+26/11/28 14:11:05 INFO MemoryStore: MemoryStore started with capacity 1048.8 MiB
+26/11/28 14:11:05 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/28 14:11:05 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/28 14:11:05 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/28 14:11:05 INFO Executor: Starting executor ID driver on host node2
+26/11/28 14:11:05 INFO Executor: OS info Linux, 7.0.0-31-generic, amd64
+26/11/28 14:11:05 INFO Executor: Java version 11.0.33
+26/11/28 14:11:05 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/28 14:11:05 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@763df808 for default.
+26/11/28 14:11:05 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 37619.
+26/11/28 14:11:05 INFO NettyBlockTransferService: Server created on 127.0.0.1:37619
+26/11/28 14:11:05 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/28 14:11:05 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 127.0.0.1, 37619, None)
+26/11/28 14:11:05 INFO BlockManagerMasterEndpoint: Registering block manager 127.0.0.1:37619 with 1048.8 MiB RAM, BlockManagerId(driver, 127.0.0.1, 37619, None)
+26/11/28 14:11:05 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 127.0.0.1, 37619, None)
+26/11/28 14:11:05 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 127.0.0.1, 37619, None)
+==============================================================================
+PROJECT BIG DATA - JOB CHÍNH | Spark 3.5.9 | master=local[2]
+Ứng dụng: project_bigdata | Python 3.12.3
+Tham số: vao=du_lieu_goc/complaints.csv | ra=ket_qua_job | nguong_tre=365 | ngay_tai=2026-11-11 | shuffle.partitions=8
+==============================================================================
+
+[B1] CSV -> Parquet theo năm (5 cột): 37.4 s
+     Dung lượng CSV gốc (15 cột): 5.77 GB | Parquet 5 cột: 102.3 MB | tỷ lệ 1.8%
+     Đếm dòng trên CSV: 19,028,339 dòng, 7.4 s | trên Parquet: 19,028,339 dòng, 0.6 s
+     Số năm: 16 | 2011:2,536, 2012:72,368, 2013:108,214, 2014:152,908, 2015:168,272, 2016:191,292, 2017:242,745, 2018:257,130, 2019:277,239, 2020:444,212, 2021:495,940, 2022:800,245, 2023:1,292,048, 2024:2,734,268, 2025:5,442,931, 2026:6,345,991
+
+[B2] Làm sạch TỪNG NĂM (ngưỡng ngoại lai 365 ngày)
+     Cột 1..7 = số dòng bị loại ở từng lớp lỗi, cột 8 = trùng mã khiếu nại
+       1: Mã khiếu nại không đọc được (dòng hỏng cấu trúc)
+       2: Kênh gửi hoặc sản phẩm trống
+       3: Ngày nhận không đọc được
+       4: Ngày chuyển không đọc được
+       5: Ngày nhận ngoài phạm vi (trước 2011-12-01 hoặc sau ngày tải)
+       6: Ngày chuyển sớm hơn ngày nhận (độ trễ âm)
+       7: Độ trễ vượt ngưỡng ngoại lai
+       8: Trùng mã khiếu nại (giữ một bản)
+            Năm        Thô          1          2          3          4          5          6          7          8       Sạch          s
+           2011      2,536          0          0          0          0          0         16          3          0      2,517        2.3
+           2012     72,368          0          0          0          0          0        203         53          0     72,112        1.6
+           2013    108,214          0          0          0          0          0      2,927         35          0    105,252        1.2
+           2014    152,908          0          0          0          0          0      3,904         29          0    148,975        1.5
+           2015    168,272          0          0          0          0          0          0         21          0    168,251        1.4
+           2016    191,292          0          0          0          0          0          0         32          0    191,260        1.4
+           2017    242,745          0          0          0          0          0          0          9          0    242,736        1.7
+           2018    257,130          0          0          0          0          0          0          6          0    257,124        1.7
+           2019    277,239          0          0          0          0          0          0          5          0    277,234        2.0
+           2020    444,212          0          0          0          0          0          0         10          0    444,202        2.8
+           2021    495,940          0          0          0          0          0          0         21          0    495,919        3.1
+           2022    800,245          0          0          0          0          0          0          6          0    800,239        4.0
+           2023  1,292,048          0          0          0          0          0          0          5          0  1,292,043        6.6
+           2024  2,734,268          0          0          0          0          0          0          2          0  2,734,266       12.4
+           2025  5,442,931          0          0          0          0          0          0          4          0  5,442,927       18.5
+           2026  6,345,991          0          0          0          0          0          0          0          0  6,345,991       19.9
+           TONG 19,028,339          0          0          0          0          0      7,050        241          0 19,021,048
+     Kiểm tra cân đối: thô 19,028,339 = loại 7,291 + sạch 19,021,048 -> KHỚP với số dòng đọc được 19,028,339
+26/11/28 14:13:18 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:18 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:22 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:22 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:29 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:29 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:29 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:29 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:31 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+26/11/28 14:13:31 WARN RowBasedKeyValueBatch: Calling spill() on RowBasedKeyValueBatch. Will not spill but return 0.
+
+[B3] Kiểm chứng bảng sạch toàn bộ (16.9 s)
+     Số dòng: 19,021,048 | mã khác nhau: 19,021,048 | trùng giữa các năm: 0
+     Ngày nhận: 2011-12-01 -> 2026-11-09 | độ trễ: 0 -> 365 ngày | bình quân chung 0.5772 ngày
+     Dung lượng bảng sạch Parquet: 97.3 MB
+
+[B4] Tổng hợp (20.2 s)
+     Bảng tháng x kênh x nhóm sản phẩm: 7,415 dòng
+     Độ trễ bình quân theo kênh (toàn bộ):
+       Web              18,380,856 khiếu nại |    0.451 ngày
+       Referral            280,686 khiếu nại |    4.841 ngày
+       Phone               222,273 khiếu nại |    3.074 ngày
+       Postal mail         111,171 khiếu nại |    4.933 ngày
+       Fax                  25,642 khiếu nại |    3.626 ngày
+       Email                   420 khiếu nại |    7.038 ngày
+     Độ trễ bình quân theo nhóm sản phẩm (toàn bộ):
+       Báo cáo tín dụng             15,673,250 khiếu nại |    0.215 ngày
+       Thu hồi nợ                    1,231,055 khiếu nại |    2.206 ngày
+       Thẻ tín dụng, trả trước         588,784 khiếu nại |    1.816 ngày
+       Tài khoản ngân hàng             496,424 khiếu nại |    1.640 ngày
+       Vay thế chấp                    464,574 khiếu nại |    3.727 ngày
+       Chuyển tiền                     202,911 khiếu nại |    1.347 ngày
+       Vay mua xe, tiêu dùng           138,604 khiếu nại |    2.569 ngày
+       Vay sinh viên                   135,968 khiếu nại |    2.326 ngày
+       Vay ngắn hạn, cá nhân            77,534 khiếu nại |    3.610 ngày
+       Quản lý nợ                       10,890 khiếu nại |    4.152 ngày
+       Khác                              1,054 khiếu nại |   10.878 ngày
+     Tương quan số khiếu nại và độ trễ bình quân: theo tháng r = -0.360 (180 tháng) | theo ngày r = -0.278
+     Tương quan theo tháng trong từng kênh:
+       Email          r = +0.269 (71 tháng)
+       Fax            r = -0.313 (115 tháng)
+       Phone          r = -0.439 (180 tháng)
+       Postal mail    r = +0.207 (180 tháng)
+       Referral       r = +0.261 (180 tháng)
+       Web            r = -0.229 (180 tháng)
+
+Đã xóa vùng tạm ket_qua_job/tam_theo_nam.parquet
+==============================================================================
+HOÀN TẤT | Tổng thời gian chạy: 178.5 s (3.0 phút)
+==============================================================================
